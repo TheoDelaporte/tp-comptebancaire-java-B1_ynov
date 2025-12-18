@@ -1,15 +1,11 @@
 public class LivretA extends CompteBancaire {
     
-    private double tauxInteret;
+    public LivretA(String nom, double solde) { super(nom, solde); }
 
-    public LivretA(String titulaire, double soldeInitial) {
-        super(titulaire, soldeInitial);
-        this.tauxInteret = 0.02;
-    }
-
-    public void appliquerInterets() {
-        double gain = this.solde * this.tauxInteret;
-        this.solde += gain;
-        System.out.println("Intérêts versés sur le Livret A de " + titulaire + " : +" + gain + " €");
+    @Override
+    public void simulationFinMois() {
+        double interets = this.solde * 0.02;
+        this.solde += interets;
+        System.out.println("LIVRET A (" + titulaire + ") : Intérêts générés + " + interets + "€");
     }
 }

@@ -1,76 +1,89 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        
+        ArrayList<CompteBancaire> agence = new ArrayList<>();
 
-        CompteCourant cc = new CompteCourant("Elon", 500, 1000);
-        LivretA la = new LivretA("Jean", 3000);
+        agence.add(new CompteCourant("Elon", 500, 1000));
+        agence.add(new LivretA("Jean", 3000));
+        agence.add(new CompteCourant("Isabelle", 200, 0));
 
         boolean continuer = true;
 
-        System.out.println("Bienvenue à la Banque Java !");
-
         while (continuer) {
-            System.out.println("\n-----------------------------------");
-            System.out.println("  ETAT ACTUEL :");
-
-            System.out.println("  [CC] Elon : " + cc.getSolde() + " EUR");
-            System.out.println("  [LA] Jean : " + la.getSolde() + " EUR");
-            System.out.println("-----------------------------------");
-            
-            System.out.println("QUE VOULEZ-VOUS FAIRE ?");
-            System.out.println("1. Déposer sur le Compte Courant");
-            System.out.println("2. Retirer sur le Compte Courant (Découvert possible)");
-            System.out.println("3. Déposer sur le Livret A");
-            System.out.println("4. Retirer sur le Livret A (Pas de découvert)");
-            System.out.println("5. Simuler fin d'année (Verser les intérêts Livret A)");
-            System.out.println("6. Quitter");
+            System.out.println("\n=== GESTION AGENCE BANCAIRE ===");
+            System.out.println("1. Lister les comptes");
+            System.out.println("2. Ajouter un nouveau compte");
+            System.out.println("3. Faire une opération (Dépôt/Retrait)");
+            System.out.println("4. Simulation fin de mois (Polymorphisme)");
+            System.out.println("5. Quitter");
             System.out.print("> Votre choix : ");
 
             int choix = scanner.nextInt();
 
-            double montant = 0;
-
             switch (choix) {
                 case 1:
-                    System.out.print("Montant à déposer : ");
-                    montant = scanner.nextDouble();
-                    cc.deposer(montant);
+                    System.out.println("--- LISTE DES CLIENTS ---");
+                    for (int i = 0; i < agence.size(); i++) {
+                        System.out.println("[" + i + "] " + agence.get(i).toString());
+                    }
                     break;
 
                 case 2:
-                    System.out.print("Montant à retirer : ");
-                    montant = scanner.nextDouble();
-                    cc.retirer(montant); 
+                    System.out.println("Type de compte ? (1: Courant, 2: Livret A)");
+                    int type = scanner.nextInt();
+                    System.out.print("Nom du client : ");
+                    String nom = scanner.next();
+                    System.out.print("Solde de départ : ");
+                    double solde = scanner.nextDouble();
+
+                    if (type == 1) {
+                        agence.add(new CompteCourant(nom, solde, 500));
+                    } else {
+                        agence.add(new LivretA(nom, solde));
+                    }
+                    System.out.println("Compte créé avec succès !");
                     break;
 
                 case 3:
-                    System.out.print("Montant à déposer : ");
-                    montant = scanner.nextDouble();
-                    la.deposer(montant);
+                    System.out.print("Numéro du compte (voir liste) : ");
+                    int index = scanner.nextInt();
+
+                    if (index >= 0 && index < agence.size()) {
+                        CompteBancaire compteSelectionne = agence.get(index);
+                        
+                        System.out.println("Vous êtes sur le compte de " + compteSelectionne.toString());
+                        System.out.println("1. Déposer | 2. Retirer");
+                        int action = scanner.nextInt();
+                        System.out.print("Montant : ");
+                        double montant = scanner.nextDouble();
+
+                        if (action == 1) {
+                            compteSelectionne.deposer(montant);
+                        } else {
+                            compteSelectionne.retirer(montant);
+                        }
+                    } else {
+                        System.out.println("ERREUR : Ce compte n'existe pas.");
+                    }
                     break;
 
                 case 4:
-                    System.out.print("Montant à retirer : ");
-                    montant = scanner.nextDouble();
-                    la.retirer(montant); 
+                    System.out.println("--- TRAITEMENT FIN DE MOIS ---");
+                    for (CompteBancaire c : agence) {
+                        c.simulationFinMois(); 
+                    }
                     break;
 
                 case 5:
-                    la.appliquerInterets();
-                    break;
-
-                case 6:
-                    System.out.println("Fermeture du guichet. Au revoir !");
                     continuer = false;
                     break;
-
-                default:
-                    System.out.println("Choix invalide, réessayez.");
             }
         }
-        
         scanner.close();
+        System.out.println("Fermeture de l'agence.");
     }
 }

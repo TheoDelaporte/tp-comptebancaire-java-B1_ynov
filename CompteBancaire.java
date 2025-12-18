@@ -1,37 +1,29 @@
-public class CompteBancaire {
+public abstract class CompteBancaire {
     protected String titulaire;
     protected double solde;
 
-    public CompteBancaire(String titulaire, double soldeInitial) {
+    public CompteBancaire(String titulaire, double solde) {
         this.titulaire = titulaire;
-        this.solde = soldeInitial;
+        this.solde = solde;
     }
 
     public void deposer(double montant) {
-        if (montant > 0) {
-            this.solde += montant;
-            System.out.println(titulaire + " dépose " + montant + " €. (Nouveau solde : " + this.solde + ")");
-        }
+        this.solde += montant;
+        System.out.println("Dépôt de " + montant + "€ sur le compte de " + titulaire);
     }
 
     public void retirer(double montant) {
         if (this.solde >= montant) {
             this.solde -= montant;
-            System.out.println(titulaire + " retire " + montant + " €. (Nouveau solde : " + this.solde + ")");
+            System.out.println("Retrait effectué. Nouveau solde : " + this.solde);
         } else {
-            System.out.println("ERREUR pour " + titulaire + " : Solde insuffisant (" + this.solde + " €)");
+            System.out.println("Fonds insuffisants !");
         }
     }
 
-    public double getSolde() {
-        return this.solde;
-    }
-    
-    public String getTitulaire() {
-        return this.titulaire;
-    }
-    
-    public void afficherInfo() {
-        System.out.println("Compte de " + titulaire + " | Solde : " + solde + " €");
+    public abstract void simulationFinMois();
+
+    public String toString() {
+        return "Titulaire : " + titulaire + " | Solde : " + solde + " €";
     }
 }
